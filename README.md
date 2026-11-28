@@ -7,8 +7,8 @@
 
 ## Структура проекта
 - `almaty_real_estate_eda.ipynb` — основной Jupyter Notebook с кодом парсинга, очистки данных, расчетом статистик и построением графиков.
-- `krisha_almaty_flats.csv` — сырой датасет, собранный парсером (10 000 объявлений).
-- `krisha_almaty_flats_cleaned.csv` — очищенный датасет после удаления дубликатов и выбросов (9 129 объявлений).
+- `untitled1.py` — скрипт парсинга объявлений.
+- `krisha_almaty_flats.csv` — собранный датасет объявлений о продаже квартир в Алматы (10 000 записей).
 
 ## Этапы работы
 
@@ -32,7 +32,7 @@
   2. **Бостандыкский район** — 918,3 тыс. ₸/м² (медиана за квартиру: 65,0 млн ₸)
   3. **Алмалинский район** — 840,0 тыс. ₸/м² (медиана за квартиру: 50,0 млн ₸)
 - **Наиболее доступные районы:** Турксибский (600,4 тыс. ₸/м²), Алатауский (602,6 тыс. ₸/м²) и Жетысуский (614,6 тыс. ₸/м²).
-- **Влияние параметров:** Наиболее сильную положительную корреляцию с итоговой ценой ожидаемо имеет общая площадь квартиры (\(r = 0.77\)) и количество комнат (\(r = 0.59\)).
+- **Влияние параметров:** Наиболее сильную положительную корреляцию с итоговой ценой ожидаемо имеет общая площадь квартиры ($r = 0.77$) и количество комнат ($r = 0.59$).
 
 ## Стек технологий
 - **Язык:** Python 3
@@ -42,11 +42,14 @@
 
 ## Запуск проекта
 
-1. Клонируйте репозиторий (замените `username` на ваш логин GitHub):
+
+1. Клонируйте репозиторий:```bash
+   git clone [https://github.com/danabelgibek/krishakz.git](https://github.com/danabelgibek/krishakz.git)
+   cd krishakz
+## Установите необходимые библиотеки:  
+pip install pandas numpy matplotlib seaborn requests beautifulsoup4 jupyter
+## Запустите Jupyter Notebook и откройте файл проекта:
+jupyter notebook
    ```bash
-   git clone https://github.com/username/almaty-real-estate-eda.git
-   cd almaty-real-estate-eda
-   ## Установите необходимые библиотеки: ##
-   pip install pandas numpy matplotlib seaborn requests beautifulsoup4 jupyter
-   ## Запустите Jupyter Notebook и откройте файл проекта: ##
-   jupyter notebook
+   git clone [https://github.com/danabelgibek/krishakz.git](https://github.com/danabelgibek/krishakz.git)
+   cd krishakz
