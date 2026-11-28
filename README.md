@@ -1,51 +1,52 @@
-# Almaty Real Estate Data Analysis
+# Анализ рынка вторичной недвижимости Алматы (Krisha.kz)
 
-## Project Overview
+Пет-проект по сбору, очистке и разведочному анализу данных (EDA) рынка вторичного жилья в городе Алматы на основе объявлений с платформы [Krisha.kz](https://krisha.kz/).
 
-This project focuses on collecting, cleaning, and exploring real estate listing data from Krisha.kz, one of the real estate platforms in Kazakhstan.
+## Цель проекта
+Изучить актуальное распределение цен на вторичном рынке недвижимости Алматы, выявить зависимость стоимости жилья от района, площади, количества комнат и года постройки дома.
 
-The goal is to explore the Almaty housing market and prepare raw listing data for further analysis.
+## Структура проекта
+- `almaty_real_estate_eda.ipynb` — основной Jupyter Notebook с кодом парсинга, очистки данных, расчетом статистик и построением графиков.
+- `krisha_almaty_flats.csv` — сырой датасет, собранный парсером (10 000 объявлений).
+- `krisha_almaty_flats_cleaned.csv` — очищенный датасет после удаления дубликатов и выбросов (9 129 объявлений).
 
-## Technologies Used
+## Этапы работы
 
-- Python
-- Pandas
-- Requests
-- BeautifulSoup
-- Jupyter Notebook
+1. **Сбор данных (Web Scraping)**
+   - С помощью библиотек `requests` и `BeautifulSoup` собрано 10 000 объявлений о продаже квартир в домах до 2024 года постройки.
+   - Регулярными выражениями (`re`) из заголовков и описаний извлечены параметры: цена, адрес, район, год постройки, количество комнат, общая площадь, этаж и этажность дома.
+2. **Очистка и подготовка данных (Data Cleaning)**
+   - Удалено 189 полных дубликатов.
+   - Отфильтрованы аномальные значения и ошибки заполнения (оставлены квартиры площадью от 15 до 300 м², ценой от 3 млн до 1 млрд ₸, от 1 до 7 комнат, построенные в период с 1930 по 2025 гг.).
+   - Данные приведены к 8 официальным административным районам Алматы.
+   - Добавлены расчетные признаки: цена в млн ₸ и стоимость 1 м² (в тыс. ₸).
+3. **Разведочный анализ и визуализация (EDA)**
+   - Проведен статистический анализ в разрезе районов и комнатности.
+   - Построены графики распределения цен, зависимости стоимости от площади, динамики цены за м² по годам постройки и матрица корреляций.
 
-## Dataset
+## Ключевые выводы
 
-The dataset contains 9,696 cleaned real estate listings from Almaty.
+- **Общая картина:** Медианная стоимость квартиры в выборке составляет **43,0 млн ₸** (средняя — **54,1 млн ₸**). Наибольшее предложение сосредоточено в сегменте 2-комнатных (35,4%) и 3-комнатных (33,3%) квартир.
+- **Топ-3 самых дорогих района (по медианной цене за 1 м²):**
+  1. **Медеуский район** — 938,3 тыс. ₸/м² (медиана за квартиру: 66,0 млн ₸)
+  2. **Бостандыкский район** — 918,3 тыс. ₸/м² (медиана за квартиру: 65,0 млн ₸)
+  3. **Алмалинский район** — 840,0 тыс. ₸/м² (медиана за квартиру: 50,0 млн ₸)
+- **Наиболее доступные районы:** Турксибский (600,4 тыс. ₸/м²), Алатауский (602,6 тыс. ₸/м²) и Жетысуский (614,6 тыс. ₸/м²).
+- **Влияние параметров:** Наиболее сильную положительную корреляцию с итоговой ценой ожидаемо имеет общая площадь квартиры (\(r = 0.77\)) и количество комнат (\(r = 0.59\)).
 
-Main features include:
+## Стек технологий
+- **Язык:** Python 3
+- **Сбор данных:** `requests`, `beautifulsoup4`, `re`
+- **Анализ данных:** `pandas`, `numpy`
+- **Визуализация:** `matplotlib`, `seaborn`
 
-- `price` — property price
-- `main_place` — location
-- `year` — year of construction
-- `rooms` — number of rooms
-- `area_m2` — property area
-- `floor` — current floor
-- `total_floors` — total number of floors in the building
+## Запуск проекта
 
-## Project Workflow
-
-1. Collecting real estate listing data.
-2. Extracting relevant information from web pages.
-3. Cleaning and preprocessing the collected data.
-4. Preparing the dataset for exploratory data analysis.
-
-## Repository Contents
-
-- Jupyter Notebook — data collection and processing.
-- CSV file — cleaned real estate dataset.
-- Python script — supporting project code (to be documented after verification).
-
-## Project Goal
-
-To gain practical experience in web scraping, data preprocessing, and working with real-world datasets using Python.
-
-## Author
-
-Dana Belgibek  
-Data Science Student at SDU University
+1. Клонируйте репозиторий (замените `username` на ваш логин GitHub):
+   ```bash
+   git clone https://github.com/username/almaty-real-estate-eda.git
+   cd almaty-real-estate-eda
+   ## Установите необходимые библиотеки: ##
+   pip install pandas numpy matplotlib seaborn requests beautifulsoup4 jupyter
+   ## Запустите Jupyter Notebook и откройте файл проекта: ##
+   jupyter notebook
