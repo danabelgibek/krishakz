@@ -6,8 +6,7 @@
 Изучить актуальное распределение цен на вторичном рынке недвижимости Алматы, выявить зависимость стоимости жилья от района, площади, количества комнат и года постройки дома.
 
 ## Структура проекта
-- `almaty_real_estate_eda.ipynb` — основной Jupyter Notebook с кодом парсинга, очистки данных, расчетом статистик и построением графиков.
-- `untitled1.py` — скрипт парсинга объявлений.
+- `almaty_real_estate_eda.ipynb` — основной Jupyter Notebook: парсинг объявлений, очистка данных, расчёт статистик и построение графиков.
 - `krisha_almaty_flats.csv` — собранный датасет объявлений о продаже квартир в Алматы (10 000 записей).
 
 ## Этапы работы
@@ -42,14 +41,27 @@
 
 ## Запуск проекта
 
+1. Клонируйте репозиторий:
 
-1. Клонируйте репозиторий:```bash
-   git clone [https://github.com/danabelgibek/krishakz.git](https://github.com/danabelgibek/krishakz.git)
-   cd krishakz
-## Установите необходимые библиотеки:  
+```bash
+git clone https://github.com/danabelgibek/krishakz.git
+cd krishakz
+```
+
+2. Установите необходимые библиотеки:
+
+```bash
 pip install pandas numpy matplotlib seaborn requests beautifulsoup4 jupyter
-## Запустите Jupyter Notebook и откройте файл проекта:
+```
+
+3. Запустите Jupyter Notebook и откройте `almaty_real_estate_eda.ipynb`:
+
+```bash
 jupyter notebook
-   ```bash
-   git clone [https://github.com/danabelgibek/krishakz.git](https://github.com/danabelgibek/krishakz.git)
-   cd krishakz
+```
+
+Готовый датасет `krisha_almaty_flats.csv` уже лежит в репозитории, поэтому для анализа повторно запускать парсинг не нужно.
+
+## Автор
+
+Дана Белгібек
