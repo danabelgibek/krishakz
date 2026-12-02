@@ -1,6 +1,6 @@
 # Almaty Apartment Prices: Analysis of 10,000 Krisha.kz Listings
 
-How much does an apartment cost in Almaty, and what drives the price? I collected 10,000 apartment-for-sale listings from Krisha.kz, the largest real estate website in Kazakhstan, cleaned them, described the market by district and size, and trained two models to predict the price.
+How much does an apartment cost in Almaty, and what drives the price? In this team project we collected 10,000 apartment-for-sale listings from Krisha.kz, the largest real estate website in Kazakhstan, cleaned them, described the market by district and size, and trained two models to predict the price.
 
 **Main result:** Location matters a lot: a square metre in Medeu and Bostandyk costs about **1.5 times more** than in Turksib, Alatau and Zhetysu. Floor area is the strongest single driver of price (correlation 0.81). A random forest predicts the price with **R² = 0.88** (on log price) and a typical error of about **13%** of the price.
 
@@ -94,4 +94,8 @@ The data is already in the repository, so you do not need to run the scraper. To
 
 ---
 
-**Author:** Dana Belgibek. The data was collected from a public website for a study project only.
+## Team
+
+This was a team project. **My role (Dana Belgibek): data cleaning and preprocessing.**
+
+The data was collected from a public website for a study project only.
